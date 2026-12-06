@@ -1,1 +1,1 @@
-{"rewrites":[{"destination":"/dashboard/index.html","source":"/"}]}
+{"redirects":[{"destination":"/dashboard/index.html","permanent":false,"source":"/"}]}

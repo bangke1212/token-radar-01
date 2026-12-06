@@ -83,9 +83,11 @@ above and `MAKEFUN_OUTPUT_DIR=.` whenever the code or the snapshot changes.
 
 ## Deploy the dashboard on Vercel
 
-The dashboard is a static site. `vercel.json` rewrites `/` to
-`/dashboard/index.html`; `data.js` is served from the repository root and
-the page reads it as `../data.js`. Deploy the repository as a static
+The dashboard is a static site. `vercel.json` redirects `/` to
+`/dashboard/index.html` (a rewrite would serve the page at `/` while its
+relative asset paths still point at `/dashboard/`, so the page would load
+without its CSS and JavaScript); `data.js` is served from the repository
+root and the page reads it as `../data.js`. Deploy the repository as a static
 project — no build step, no server, no environment variables.
 
 ## Files
