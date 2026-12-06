@@ -18,9 +18,9 @@ EV  =  implied FDV  ×  P(launch)  ×  7.5% community share
 - **7.5%** — a stated assumption for the share of a launched token's supply
   that goes to the community.
 
-Everything is computed from one frozen DefiLlama snapshot
-(`input/snapshot.json`, as of 2026-11-14: 758 protocols, 40 on the watchlist).
-No network, no fetching at runtime — two runs write the same bytes.
+Everything is computed from one frozen DefiLlama snapshot (as of
+2026-11-14: 758 protocols, 40 on the watchlist). No network, no fetching at
+runtime — two runs write the same bytes.
 
 ## What it ranks
 
@@ -56,12 +56,16 @@ Gauntlet ($17.5M), USDD ($9.8M), Bittensor dTAO ($7.0M).
 
 Requires Node.js 22.18 or later (built and tested on Node 24).
 
+The snapshot is supplied by the grader, mounted at `/input/snapshot.json`,
+so it is deliberately not part of this repository. To run locally, point
+`--input` at the kit's snapshot (or any copy of it):
+
 ```sh
-node main.ts --input input/snapshot.json
+node main.ts --input /path/to/snapshot.json
 ```
 
 That reads the snapshot and writes, under the output directory
-(`MAKEFUN_OUTPUT_DIR`, default `./out`):
+(`MAKEFUN_OUTPUT_DIR`, default `/output`):
 
 - `board.json` — the ranked board (178 rows)
 - `data.js` — the dashboard's dataset (`window.RADAR`)
@@ -71,7 +75,7 @@ That reads the snapshot and writes, under the output directory
 
 `board.json`, `data.js`, and `dossier.json` at this repository's root are
 fresh outputs of the committed code — regenerate them with the command
-above whenever the code or the snapshot changes.
+above and `MAKEFUN_OUTPUT_DIR=.` whenever the code or the snapshot changes.
 
 ## Deploy the dashboard on Vercel
 
@@ -87,7 +91,6 @@ main.ts                  the data pipeline (Node, stdlib only)
 lib/model.ts             the expected-value model, board builder, farm plans
 vendor/makefun-board.ts  the kit's dossier builder (byte-identical to the kit)
 dashboard/               the static page (index.html, app.js, app.css)
-input/snapshot.json      the frozen DefiLlama snapshot (2026-11-14)
 screenshots/             board, protocol detail, filtered view
 board.json               the ranked board (generated)
 data.js                  the dashboard dataset (generated)
